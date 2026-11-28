@@ -14,7 +14,7 @@ void call_info(int fd);
 
 int main(int argc, char** argv) {
     int server;
-    
+    char buffer[1024] = { 0 };
     // socket(int domain, int type, int protocol);
     server = socket(AF_INET, SOCK_STREAM, 0);
     if (server < 0) {
@@ -48,8 +48,14 @@ int main(int argc, char** argv) {
     for (;;) {
         // int accept(int sockfd, struct sockaddr *_Nullable restrict addr,
         //          socklen_t *_Nullable restrict addrlen);
-        int fd = accept(server, NULL, NULL);
-        call_info(fd);
+        int client_fd = accept(server, NULL, NULL);
+        call_info(client_fd);
+
+        ssize_t valread = read(client_fd, buffer, 1024-1);
+        printf("%s\n", buffer);
+
+        char* hello = "Hello back!\n";
+        send(client_fd, hello, strlen(hello), 0);
     }
 
 
