@@ -33,7 +33,7 @@ int main(int argc, char** argv) {
     // int bind(int sockfd, const struct sockaddr *addr,
     //          socklen_t addrlen);
     printf("binding...\n");
-    if (bind(server, &addr, sizeof(addr)) == -1) {
+    if (bind(server, (struct sockaddr *) &addr, sizeof(addr)) == -1) {
         err(EXIT_FAILURE, "bind");
     }
 
@@ -68,7 +68,7 @@ void call_info(int new_fd) {
     
     printf("new_fd: %d\n", new_fd);
 
-    int res = getpeername(new_fd, &addr, &addr_size);
+    int res = getpeername(new_fd, (struct sockaddr *) &addr, &addr_size);
     char* clientIp = malloc(sizeof(char)*20);
     strcpy(clientIp, inet_ntoa(addr.sin_addr));
 
