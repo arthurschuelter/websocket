@@ -11,7 +11,7 @@
 
 int main(void) {
 
-    printf(" > client.c\n");
+    // printf(" > client.c\n");
     int status, client_fd;
 
     if ((client_fd = socket(AF_INET, SOCK_STREAM, 0))< 0) {
@@ -29,7 +29,12 @@ int main(void) {
         return 0;
     }
 
-    char* message = "Hello from client\n";
+    // char* message = "Hello from client\n";
+    char message[1024];
+    printf(" > ");
+    if (scanf("%s", message) <= 0) {
+        err(EXIT_FAILURE, "couldn't get client message");
+    }
     send(client_fd, message, strlen(message), 0);
     printf("Message sent!\n");
  
